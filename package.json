@@ -34,7 +34,7 @@
     "@vitest/browser-playwright": "^5.1.2",
     "lighthouse": "^12.8.2",
     "playwright": "^1.65.1",
-    "sass": "^1.108.2",
+    "sass": "^2.3.0",
     "sharp": "^0.35.5",
     "storybook": "^10.6.9",
     "vite": "^7.3.8",
