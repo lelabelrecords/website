@@ -74,7 +74,8 @@ const TOC = [
   ['ds-eco', 'Écoconception & perf'],
   ['ds-fichiers', 'Fichiers, nommage & kit média'],
   ['ds-storybook', 'Vitrine Storybook'],
-  ['ds-guide', 'Ajouter un composant']
+  ['ds-guide', 'Ajouter un composant'],
+  ['ds-liens', 'Liens & ressources']
 ]
 
 export default function DesignSystem() {
@@ -629,6 +630,16 @@ export default function DesignSystem() {
           <ListItem>4. Story dans <code>src/components/ui/&lt;X&gt;.stories.jsx</code> (ou <code>src/stories/</code> pour les pages) + documentation dans cette page (rôle, props, états, a11y, règles).</ListItem>
           <ListItem>5. Vérifier : <code>npm run build</code> (le DS ne doit PAS apparaître dans le bundle prod) + <code>npm run build-storybook</code> + rendu SSR des routes (1 <code>h1.hero-title</code> par page).</ListItem>
         </ol>
+      </section>
+
+      <section aria-labelledby="ds-liens" id="ds-liens" className="_row">
+        <h2 id="ds-liens">Liens &amp; ressources</h2>
+        <ul className="_row">
+          <ListItem><strong>Dépôt GitHub</strong> : <a href="https://github.com/lelabelrecords/website" target="_blank" rel="noopener noreferrer">github.com/lelabelrecords/website</a> — README (présentation, déploiement, CMS, dev local), CHANGELOG, CI.</ListItem>
+          <ListItem><strong>Site</strong> : <a href="https://le-label.org" target="_blank" rel="noopener noreferrer">le-label.org</a> (preview Pages : <a href="https://website-1zw.pages.dev" target="_blank" rel="noopener noreferrer">website-1zw.pages.dev</a>) · <strong>cartes de visite</strong> : <a href="https://le-label.org/vcard/" target="_blank" rel="noopener noreferrer">le-label.org/vcard/</a></ListItem>
+          <ListItem><strong>Vitrine Storybook</strong> : <a href={config.design_system_url} target="_blank" rel="noopener noreferrer">{config.design_system_url.replace(/^https?:\/\//, '')}</a> (noindex, hors domaine principal).</ListItem>
+          <ListItem><strong>Doc d'exploitation</strong> (runbook, infra, inventaire des secrets — noms et scopes uniquement) : Notion « Le Label » → Documentation → « 📚 le-label.org (website) ».</ListItem>
+        </ul>
       </section>
         </div>
       </div>
