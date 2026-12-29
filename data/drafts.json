@@ -1,16 +1,13 @@
 {
-  "_note": "Brouillons non sign\u00e9s \u2014 non embarqu\u00e9s dans le build (r\u00e9int\u00e9grer dans les fichiers actifs apr\u00e8s signature).",
-  "artistes": [],
-  "sorties": [],
+  "_note": "Brouillons non signés — non embarqués dans le build (réintégrer dans les fichiers actifs après signature).",
   "evenements": [
     {
       "date": null,
-      "title": "K\u00d8RROBOR \u2014 Tour Occitanie (4-5 dates)",
-      "lieu": "\u00c0 construire",
+      "title": "KØRROBOR — Tour Occitanie (4-5 dates)",
+      "lieu": "À construire",
       "ville": "Occitanie",
       "type": "tournee",
       "link": null
     }
-  ],
-  "news": []
+  ]
 }

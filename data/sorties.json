@@ -1,5 +1,18 @@
 [
   {
+    "id": "small-talk",
+    "title": "Small Talk",
+    "artist": "Montevideo",
+    "date": "2026-04-26",
+    "type": "Single",
+    "cover": "black",
+    "links": {
+      "clip": "https://www.youtube.com/watch?v=GWQGpXxW7VM",
+      "bandcamp": "https://lelabelrecords.bandcamp.com/"
+    },
+    "note": "Premier Single"
+  },
+  {
     "id": "brawn",
     "title": "Brawn",
     "artist": "Montevideo",
