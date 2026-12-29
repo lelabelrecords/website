@@ -467,8 +467,8 @@ export default function DesignSystem() {
 
         <h3 className="_row">DemoForm (formulaire de démo /le-label/demo)</h3>
         <PropsTable rows={[
-          ['endpoint', 'string', "VITE_DEMO_FORM_URL || https://demo.le-label.org (Worker Cloudflare → stockage R2 UE + e-mail de confirmation Brevo)"],
-          ['—', '—', "tous les champs obligatoires (artiste, e-mail, teaser ≥ 50 car., lien, fichier ≤ 50 Mo), labels explicites + required, statut aria-live, honeypot anti-spam, messages succès/erreur avec référence"]
+          ['endpoint', 'string', "VITE_DEMO_FORM_URL || https://demo.le-label.org (Worker Cloudflare → e-mail de confirmation Brevo, aucun fichier stocké)"],
+          ['—', '—', "tous les champs obligatoires (artiste, e-mail, teaser ≥ 50 car., lien URL http(s)), labels explicites + required, statut aria-live, honeypot anti-spam, messages succès/erreur avec référence"]
         ]} />
         <Code>{'<DemoForm /> — src/components/DemoForm.jsx'}</Code>
 
@@ -517,7 +517,7 @@ export default function DesignSystem() {
           <ListItem><strong>Carte produit / artiste / actu</strong> : <code>Cover</code> <strong>1:1</strong> carré + filet <code>border-top</code> posé <strong>sur le visuel</strong> (<code>.release &gt; .hover-image</code> / <code>.agenda-card-header</code>), titre 900 capitales, méta, liens en <code>&lt;Button&gt;</code> ; espacement entre cartes <code>2.5rem</code> (gap grille / margin-bottom), bloc texte collé au visuel (<code>padding-top: .25rem</code>).</ListItem>
           <ListItem><strong>Page artiste</strong> (<code>/artiste/:id</code>) : hero méta + h1 <code>clamp(3rem, 9vw, 8rem)</code> + cover 380px (même taille que la carte artiste), « Artist Info » (dl 3 col), bio, sorties, « Autres artistes » en h2.</ListItem>
           <ListItem><strong>Agenda</strong> : mod grid <code>.agenda-grid</code> 3 col (1 col mobile), mêmes cartes ; « Passés » = <code>.agenda-grid--past</code> 4 col, petites cartes <strong>sans visuel</strong>.</ListItem>
-          <ListItem><strong>Dépôt de démo</strong> (<code>/le-label/demo</code>) : formulaire 100 % obligatoire (artiste, e-mail, teaser ≥ 50 car., lien, fichier ≤ 50 Mo), labels + required + <code>aria-live</code> statut + honeypot ; envoi vers Worker Cloudflare (R2 UE, mail de confirmation Brevo).</ListItem>
+          <ListItem><strong>Dépôt de démo</strong> (<code>/le-label/demo</code>) : formulaire 100 % obligatoire (artiste, e-mail, teaser ≥ 50 car., lien URL), labels + required + <code>aria-live</code> statut + honeypot ; envoi vers Worker Cloudflare (mail de confirmation Brevo, aucun fichier stocké).</ListItem>
                     <ListItem><strong>Accueil (2026-12)</strong> : hero wordmark géant (marge 3rem desktop / 2rem mobile, 13vw mobile) + nav 4 icônes (140px desktop, 2×2 112px mobile, espacement égal, explosion de particules au hover — désactivée en reduced-motion) + carte footer déplaçable compacte (fixed bottom-RIGHT home).</ListItem>
           <ListItem><strong>Accueil (archive)</strong> : <code>&lt;Hero&gt;</code> avec <code>actions</code> (CTA) → fil d'actus (onglets, <code>flex-wrap</code> donc jamais de débordement mobile) → section « Sorties » titrée en h2 visible (<code>aria-labelledby="home-sorties"</code>) + 3 dernières sorties → bloc radio en 3 colonnes (<code>col-33</code>). La marque du header est masquée sur l’accueil (le hero porte déjà le wordmark).</ListItem>
           <ListItem><strong>Événements</strong> : sections « Prochains » / « Passés » (<code>upcomingEvents</code> / <code>pastEvents</code>) ; libellé de lien explicite via <code>eventLinkLabel</code> (« Billetterie » pour un concert, « Infos » sinon, <code>linkLabel</code> pour surcharger).</ListItem>
@@ -540,10 +540,10 @@ export default function DesignSystem() {
         <h2 id="ds-forms">Formulaires</h2>
         <ul className="_row">
           <ListItem><strong>Labels visibles et explicites</strong> pour chaque champ, liés via <code>htmlFor</code>/<code>id</code> — jamais de placeholder faisant office de label.</ListItem>
-          <ListItem><strong>Champs obligatoires</strong> : <code>required</code> + indication « (obligatoire) » dans le label + <code>aria-describedby</code> pour les contraintes (ex. « teaser : 50 caractères min. », « fichier : 50 Mo max »).</ListItem>
+          <ListItem><strong>Champs obligatoires</strong> : <code>required</code> + indication « (obligatoire) » dans le label + <code>aria-describedby</code> pour les contraintes (ex. « teaser : 50 caractères min. », « lien : URL http(s) valide »).</ListItem>
           <ListItem><strong>Statut</strong> : région <code>aria-live="polite"</code> annonçant envoi en cours, succès (avec référence de dépôt) ou erreur explicite, champ par champ si besoin (<code>aria-invalid</code> + message relié).</ListItem>
           <ListItem><strong>Anti-spam</strong> : honeypot caché (<code>aria-hidden</code>, jamais rempli par un humain).</ListItem>
-          <ListItem><strong>Référence</strong> : <code>&lt;DemoForm /&gt;</code> sur <code>/le-label/demo</code> — tous champs obligatoires (artiste, e-mail, teaser ≥ 50 car., lien, fichier ≤ 50 Mo), envoi vers le Worker Cloudflare (<code>VITE_DEMO_FORM_URL</code> || demo.le-label.org) : stockage R2 UE + e-mail de confirmation Brevo à l'émetteur.</ListItem>
+          <ListItem><strong>Référence</strong> : <code>&lt;DemoForm /&gt;</code> sur <code>/le-label/demo</code> — tous champs obligatoires (artiste, e-mail, teaser ≥ 50 car., lien URL http(s)), envoi vers le Worker Cloudflare (<code>VITE_DEMO_FORM_URL</code> || demo.le-label.org) : e-mail de confirmation Brevo à l'émetteur, aucun fichier stocké.</ListItem>
           <ListItem><strong>Focus</strong> : premier champ en erreur reçoit le focus après une soumission invalide ; focus jamais supprimé (outline 2px + offset 2px).</ListItem>
         </ul>
       </section>

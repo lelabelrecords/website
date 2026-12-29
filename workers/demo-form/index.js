@@ -1,7 +1,7 @@
 // Worker Cloudflare — dépôt de démos Le Label Records
-// POST multipart/form-data -> validation -> stockage R2 (juridiction UE) ->
-// mail de confirmation à l'émetteur (Brevo transactionnel) + copie au label + webhook Matrix (optionnel).
-// Aucune pièce jointe mail : le fichier reste en R2, supprimé auto après 30 jours (lifecycle, voir README).
+// POST multipart/form-data -> validation -> mail de confirmation à l'émetteur (Brevo transactionnel)
+// + copie au label + webhook optionnel.
+// Aucun fichier stocké : le formulaire envoie un simple lien (texte) vers la démo.
 
 const cors = (origin) => ({
   'Access-Control-Allow-Origin': origin,
@@ -36,41 +36,26 @@ export default {
     const email = (form.get('email') || '').toString().trim()
     const teaser = (form.get('teaser') || '').toString().trim()
     const lien = (form.get('lien') || '').toString().trim()
-    const fichier = form.get('fichier')
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    const lienOk = /^https?:\/\/.+\..+/.test(lien)
-    const fileOk = fichier && typeof fichier === 'object' && fichier.size > 0
-    const maxBytes = (parseInt(env.MAX_FILE_MB || '50', 10)) * 1024 * 1024
+    // URL stricte : http(s), sans identifiants user:pass@, longueur raisonnable.
+    // Jamais fetchée côté serveur (anti-SSRF) : stockée/envoyée en texte brut uniquement.
+    const lienOk = /^https?:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/i.test(lien) && !lien.includes('@') && lien.length <= 500
 
-    if (!artiste || !emailOk || teaser.length < 50 || !lienOk || !fileOk) {
+    if (!artiste || !emailOk || teaser.length < 50 || !lienOk) {
       return new Response(
-        JSON.stringify({ ok: false, error: 'Champs manquants ou invalides (artiste, e-mail valide, teaser 50 car. min., lien https, fichier audio).' }),
+        JSON.stringify({ ok: false, error: 'Champs manquants ou invalides (artiste, e-mail valide, teaser 50 car. min., lien http(s) valide).' }),
         { status: 400, headers }
       )
     }
-    if (fichier.size > maxBytes) {
-      return new Response(JSON.stringify({ ok: false, error: `Fichier trop lourd (max ${env.MAX_FILE_MB || 50} Mo).` }), { status: 413, headers })
-    }
 
     const ref = `demo-${new Date().toISOString().slice(0, 10)}-${Math.random().toString(36).slice(2, 8)}`
-    const safeName = (fichier.name || 'demo').replace(/[^\w.\-]+/g, '_').slice(0, 80)
 
-    // 1) stockage R2 (bucket créé en juridiction UE — voir README)
-    await env.DEMO_BUCKET.put(`demos/${ref}/${safeName}`, fichier.stream(), {
-      httpMetadata: { contentType: fichier.type || 'application/octet-stream' }
-    })
-    await env.DEMO_BUCKET.put(
-      `demos/${ref}/meta.json`,
-      JSON.stringify({ ref, artiste, email, teaser, lien, fichier: safeName, size: fichier.size, date: new Date().toISOString() }, null, 2),
-      { httpMetadata: { contentType: 'application/json' } }
-    )
-
-    // 2) mail de confirmation à l'émetteur + copie au label (Brevo transactionnel)
+    // 1) mail de confirmation à l'émetteur + copie au label (Brevo transactionnel)
     const from = env.FROM_EMAIL || 'demos@le-label.org'
     const labelMail = env.LABEL_EMAIL || from
     const subject = `Démo reçue — ${artiste} (réf. ${ref})`
-    const text = `Bonjour ${artiste},\n\nVotre démo a bien été déposée (référence ${ref}).\n\nRécap :\n- Teaser : ${teaser}\n- Lien : ${lien}\n- Fichier : ${safeName} (${(fichier.size / 1048576).toFixed(1)} Mo)\n\nLe fichier est stocké sur notre espace sécurisé (juridiction UE) et sera supprimé automatiquement après 30 jours.\nNous revenons vers vous après écoute.\n\nLe Label Records — Nîmes`
+    const text = `Bonjour ${artiste},\\n\\nVotre démo a bien été déposée (référence ${ref}).\\n\\nRécap :\\n- Teaser : ${teaser}\\n- Lien vers la démo : ${lien}\\n\\nAucun fichier n'a été stocké : le lien suffit.\\nNous revenons vers vous après écoute.\\n\\nLe Label Records — Nîmes`
     if (env.BREVO_API_KEY) {
       const payload = {
         sender: { name: 'Le Label Records', email: from },
@@ -86,7 +71,7 @@ export default {
       }).catch(() => {})
     }
 
-    // 3) notification légère optionnelle (Matrix/Telegram…)
+    // 2) notification légère optionnelle (Matrix/Telegram…)
     if (env.NOTIFY_WEBHOOK) {
       await fetch(env.NOTIFY_WEBHOOK, {
         method: 'POST',

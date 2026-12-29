@@ -2,10 +2,9 @@ import { useState } from 'react'
 
 // Formulaire de dépôt de démo — 100 % champs obligatoires, accessible (labels, required,
 // aria-describedby, région de statut aria-live), honeypot anti-spam.
-// Envoi vers le Worker Cloudflare (VITE_DEMO_FORM_URL) qui stocke en R2 (UE) et envoie
-// un mail de confirmation à l'émetteur.
+// Envoi vers le Worker Cloudflare (VITE_DEMO_FORM_URL) : validation + mail de confirmation
+// à l'émetteur (Brevo). Aucun fichier n'est stocké côté serveur : un simple lien suffit.
 const ENDPOINT = import.meta.env.VITE_DEMO_FORM_URL || 'https://demo.le-label.org'
-const MAX_FILE_MB = 50
 
 export default function DemoForm() {
   const [status, setStatus] = useState({ state: 'idle', message: '' }) // idle | sending | ok | error
@@ -46,8 +45,7 @@ export default function DemoForm() {
   return (
     <form className="demo-form" onSubmit={onSubmit} noValidate={false}>
       <p className="__row textsize-small">
-        Tous les champs sont obligatoires. Taille max du fichier : {MAX_FILE_MB} Mo.
-        Aucun mail avec pièce jointe : le fichier est déposé directement sur notre espace sécurisé (UE).
+        Tous les champs sont obligatoires. Aucun fichier n'est stocké : indiquez simplement un lien vers votre démo.
       </p>
 
       <div className="__row">
@@ -77,21 +75,9 @@ export default function DemoForm() {
       </div>
 
       <div className="__row">
-        <label htmlFor="demo-lien">Lien d’écoute (Bandcamp, SoundCloud, WeTransfer…) *</label>
-        <input id="demo-lien" name="lien" type="url" required placeholder="https://…" />
-      </div>
-
-      <div className="__row">
-        <label htmlFor="demo-fichier">Fichier audio (mp3, wav, flac…) *</label>
-        <input
-          id="demo-fichier"
-          name="fichier"
-          type="file"
-          required
-          accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a"
-          aria-describedby="demo-fichier-hint"
-        />
-        <p id="demo-fichier-hint" className="textsize-small">Max {MAX_FILE_MB} Mo. Le fichier est stocké chez nous (juridiction UE) et supprimé automatiquement après 30 jours.</p>
+        <label htmlFor="demo-lien">Lien vers votre démo (Bandcamp, SoundCloud, WeTransfer, Drive…) *</label>
+        <input id="demo-lien" name="lien" type="url" required placeholder="https://…" aria-describedby="demo-lien-hint" />
+        <p id="demo-lien-hint" className="textsize-small">Lien valide en http(s) — écoute ou téléchargement. Aucun fichier n'est envoyé ni stocké.</p>
       </div>
 
       {/* honeypot anti-spam : invisible pour les humains */}
