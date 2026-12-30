@@ -13,6 +13,12 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-30 — Fix débordement horizontal (toutes pages)
+
+- `layout.scss` : suppression du `width: 100%` ajouté sur `#main-container` (flex colonne : width 100 % + marges latérales = +50 px à droite) — le contenu est à nouveau calé symétriquement sur la largeur de l'écran.
+- `header.scss` : le fil d'ariane `.breadcrumb-nav` n'est plus affiché à partir de 768 px mais **seulement ≥ 1150 px** : entre 768 et 1149 px, marque + 5 boutons + actions (thème/Menu) dépassaient la largeur du header (jusqu'à +110 px de débordement). En dessous de 1150 px, navigation via le menu plein écran (inchangé).
+- DS à jour (pattern Header + déclinaison mobile). Vérifié en headless : 9 pages × 13 largeurs (360→1700 px), **0 débordement horizontal**, marges gauche/droite symétriques. Build + budgets OK.
+
 ## 2026-12-30 — Home : la nav icônes descend sous le wordmark (plus d'espace avec le hero)
 
 - `hero.scss` : suppression du `transform: translateY(-30px)` qui collait la rangée au hero, padding passé à `4rem 3rem` (plus d'air au-dessus) → ~100 px de gap visuel desktop entre le wordmark et les icônes.

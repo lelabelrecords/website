@@ -218,7 +218,7 @@ export default function DesignSystem() {
         <ul className="_row">
           <ListItem><strong>Grille</strong> : gouttière <strong>12.5px</strong> (25px desktop) ; toutes les grilles de cartes (<code>.artist-grid</code>, <code>.agenda-grid</code>, <code>.agenda-grid--past</code>) passent en <strong>1 colonne</strong>, gap conservé à 2.5rem ; <code>.artist-meta</code> en 1 colonne.</ListItem>
           <ListItem><strong>Typographie</strong> : <code>.textsize-small</code> passe à <strong>0.66667rem / 1.08333</strong> ; le wordmark home passe à <code>clamp(2.5rem, 13vw, 13rem)</code> avec <strong>2rem de marge latérale</strong> (3rem desktop) pour ne plus toucher les bords.</ListItem>
-          <ListItem><strong>Header</strong> : padding <code>1rem 2.08333rem</code> ; <strong>fil d'ariane masqué</strong> (affiché seulement ≥ 768px) — navigation via le menu plein écran ; nom de la marque masqué (<code>.header-brand-name</code>), logo seul.</ListItem>
+          <ListItem><strong>Header</strong> : padding <code>1rem 2.08333rem</code> ; <strong>fil d'ariane masqué</strong> (affiché seulement ≥ 1150px, jamais entre 768 et 1149px où il déborderait) — navigation via le menu plein écran ; nom de la marque masqué (<code>.header-brand-name</code>), logo seul.</ListItem>
           <ListItem><strong>Accueil</strong> : les 4 icônes passent en <strong>grille 2×2</strong>, icônes <strong>112px</strong> (140px desktop), centrées, gap <code>2rem 1rem</code>.</ListItem>
           <ListItem><strong>Footer home</strong> : carte fixed toujours en bas à droite mais <strong>right 1rem / bottom 1rem</strong> (2.5rem / 1.5rem desktop) ; description masquée tant que « + Contacts &amp; infos » n'est pas déplié.</ListItem>
           <ListItem><strong>Interactions</strong> : le hover n'existe pas au tactile — chaque effet hover a son équivalent tap/focus (<code>:focus-visible</code>) ; la traînée de particules suit le pointeur (y compris tactile) tant que reduced-motion est désactivé.</ListItem>
@@ -477,7 +477,7 @@ export default function DesignSystem() {
         <p className="__row textsize-small">
           Sticky, <strong>sans border-bottom</strong> (toutes pages). Deux navigations : <strong>fil d'ariane en ligne</strong>
           (<code>.breadcrumb-nav</code> : boutons icône 20px + libellé, page active remplie avec <code>aria-current="page"</code>,
-          visible sur desktop, caché ≤ $sp où le menu plein écran suffit) et <strong>menu plein écran</strong> sur mobile
+          visible seulement ≥ 1150px — entre 768 et 1149px brand + 5 boutons + actions dépasseraient le header (débordement horizontal), donc caché et menu plein écran) et <strong>menu plein écran</strong> en dessous
           (bouton <code>Menu</code> → <code>.site-nav.is-open</code>, dialog modal <code>role="dialog" aria-modal="true"</code>,
           page et footer <code>inert</code>, Échap ferme, focus sur le 1<sup>er</sup> lien puis rendu au bouton).
           <strong>Marque absente sur la home</strong> : <code>.header-brand</code> (logo + « Le Label Records ») n'est rendue

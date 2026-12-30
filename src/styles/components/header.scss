@@ -30,10 +30,13 @@
   display: none;
 }
 
-@media (min-width: 768px) {
+// Fil d'ariane affiché seulement à partir de 1150px : en dessous (768–1149px), brand + 5 boutons
+// + actions dépassent la largeur du header → débordement horizontal. En dessous, menu plein écran.
+@media (min-width: 1150px) {
   .breadcrumb-nav {
     display: block;
     flex: 1 1 auto;
+    min-width: 0;
     text-align: left;
   }
   // ferré à gauche : les boutons prennent leur largeur de contenu (pas de retour à la ligne)
