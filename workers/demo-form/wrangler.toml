@@ -3,7 +3,7 @@ main = "index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-ALLOWED_ORIGIN = "https://le-label.org"
+ALLOWED_ORIGIN = "https://le-label.org,https://www.le-label.org"
 FROM_EMAIL = "demos@le-label.org"
 LABEL_EMAIL = "demos@le-label.org"
 
