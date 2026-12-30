@@ -57,6 +57,7 @@ export default {
     const subject = `Démo reçue — ${artiste} (réf. ${ref})`
     const text = `Bonjour ${artiste},\\n\\nVotre démo a bien été déposée (référence ${ref}).\\n\\nRécap :\\n- Teaser : ${teaser}\\n- Lien vers la démo : ${lien}\\n\\nAucun fichier n'a été stocké : le lien suffit.\\nNous revenons vers vous après écoute.\\n\\nLe Label Records — Nîmes`
     const brevoKey = env.DEMO_FORM_API_KEY || env.BREVO_API_KEY
+    let mailSent = false
     if (brevoKey) {
       const payload = {
         sender: { name: 'Le Label Records', email: from },
@@ -65,11 +66,13 @@ export default {
         subject,
         textContent: text
       }
-      await fetch('https://api.brevo.com/v3/smtp/email', {
+      const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
         headers: { 'api-key': brevoKey, 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-      }).catch(() => {})
+      }).catch(() => null)
+      mailSent = !!(brevoRes && brevoRes.ok)
+      if (brevoRes && !brevoRes.ok) console.error('Brevo error', brevoRes.status, await brevoRes.text().catch(() => ''))
     }
 
     // 2) notification légère optionnelle (Matrix/Telegram…)
@@ -81,6 +84,6 @@ export default {
       }).catch(() => {})
     }
 
-    return new Response(JSON.stringify({ ok: true, ref }), { status: 200, headers })
+    return new Response(JSON.stringify({ ok: true, ref, mailSent }), { status: 200, headers })
   }
 }
