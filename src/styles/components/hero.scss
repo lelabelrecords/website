@@ -238,8 +238,7 @@
   min-height: 0; // peut rétrécir sur les écrans très bas (aucun scroll possible)
   display: flex;
   align-items: center; // centré verticalement au milieu de la page
-  padding-block: 3rem; // espace entre le hero et la nav
-  transform: translateY(-30px); // rangée remontée de 30px
+  padding-block: 4rem 3rem; // plus d'air au-dessus : la nav reste basse, loin du wordmark
 }
 
 .home-min .icons-list {

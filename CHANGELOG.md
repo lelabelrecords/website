@@ -13,6 +13,11 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-30 — Home : la nav icônes descend sous le wordmark (plus d'espace avec le hero)
+
+- `hero.scss` : suppression du `transform: translateY(-30px)` qui collait la rangée au hero, padding passé à `4rem 3rem` (plus d'air au-dessus) → ~100 px de gap visuel desktop entre le wordmark et les icônes.
+- Vérifié en headless 1440×900 / 390×844 / 390×667 : nav bien descendue, aucun scroll, rien de coupé. DS (pattern Accueil) à jour. Build + budgets OK.
+
 ## 2026-12-30 — Hauteur de page : home verrouillée 100dvh (aucun scroll), min-height 100dvh partout ailleurs
 
 - `body` en colonne flex avec `min-height: 100dvh` : les pages courtes remplissent le viewport (footer en bas), le scroll n'apparaît que quand le contenu dépasse réellement.
