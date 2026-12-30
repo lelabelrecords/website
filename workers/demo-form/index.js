@@ -84,6 +84,6 @@ export default {
       }).catch(() => {})
     }
 
-    return new Response(JSON.stringify({ ok: true, ref, mailSent }), { status: 200, headers })
+    return new Response(JSON.stringify({ ok: true, ref, mailSent, keyPresent: !!brevoKey }), { status: 200, headers })
   }
 }
