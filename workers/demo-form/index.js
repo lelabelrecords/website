@@ -9,6 +9,10 @@ const cors = (origin) => ({
   'Access-Control-Allow-Headers': 'Content-Type'
 })
 
+const escapeHtml = (s) => s
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || ''
@@ -51,11 +55,33 @@ export default {
 
     const ref = `demo-${new Date().toISOString().slice(0, 10)}-${Math.random().toString(36).slice(2, 8)}`
 
-    // 1) mail de confirmation à l'émetteur + copie au label (Brevo transactionnel)
+    // 1) mail de confirmation à l'émetteur + copie au label (Brevo transactionnel), texte + HTML
     const from = env.FROM_EMAIL || 'demos@le-label.org'
     const labelMail = env.LABEL_EMAIL || from
     const subject = `Démo reçue — ${artiste} (réf. ${ref})`
-    const text = `Bonjour ${artiste},\\n\\nVotre démo a bien été déposée (référence ${ref}).\\n\\nRécap :\\n- Teaser : ${teaser}\\n- Lien vers la démo : ${lien}\\n\\nAucun fichier n'a été stocké : le lien suffit.\\nNous revenons vers vous après écoute.\\n\\nLe Label Records — Nîmes`
+    const text = [
+      `Bonjour ${artiste},`,
+      '',
+      `Votre démo a bien été déposée (référence ${ref}).`,
+      '',
+      'Récap :',
+      `- Teaser : ${teaser}`,
+      `- Lien vers la démo : ${lien}`,
+      '',
+      "Aucun fichier n'a été stocké : le lien suffit.",
+      'Nous revenons vers vous après écoute.',
+      '',
+      'Le Label Records — Nîmes'
+    ].join('\n')
+    const html = `<!doctype html>
+<html><body style="margin:0;padding:24px;font-family:Arial,Helvetica,sans-serif;color:#343434;background:#ffffff">
+  <p style="border-left:4px solid #DB0000;padding-left:12px;font-size:16px">Bonjour <strong>${escapeHtml(artiste)}</strong>,</p>
+  <p>Votre démo a bien été déposée — référence <strong style="color:#DB0000">${ref}</strong>.</p>
+  <p style="background:#f7f7f7;border:1px solid #eee;padding:12px"><strong>Teaser :</strong><br>${escapeHtml(teaser).replace(/\n/g, '<br>')}</p>
+  <p><strong>Lien vers la démo :</strong> <a href="${escapeHtml(lien)}" style="color:#DB0000">${escapeHtml(lien)}</a></p>
+  <p>Aucun fichier n'a été stocké : le lien suffit. Nous revenons vers vous après écoute.</p>
+  <p style="color:#DB0000;font-weight:bold;margin-top:24px">Le Label Records — Nîmes</p>
+</body></html>`
     const brevoKey = env.DEMO_FORM_API_KEY || env.BREVO_API_KEY
     let mailSent = false; let brevoStatus = 0
     if (brevoKey) {
@@ -64,7 +90,8 @@ export default {
         to: [{ email, name: artiste }],
         cc: [{ email: labelMail }],
         subject,
-        textContent: text
+        textContent: text,
+        htmlContent: html
       }
       const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
