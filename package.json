@@ -25,23 +25,19 @@
   },
   "devDependencies": {
     "@puppeteer/browsers": "^2.13.2",
-    "@storybook/addon-a11y": "^10.6.9",
-    "@storybook/addon-docs": "^10.6.9",
-    "@storybook/addon-vitest": "^10.6.9",
-    "@storybook/react-vite": "^10.6.9",
-    "@vitejs/plugin-react": "^5.2.0",
+    "@storybook/addon-a11y": "^11",
+    "@storybook/addon-docs": "^11",
+    "@storybook/addon-vitest": "^11",
+    "@storybook/react-vite": "^11",
+    "@vitejs/plugin-react": "^6",
     "@vitest/browser": "^5.1.2",
     "@vitest/browser-playwright": "^5.1.2",
-    "lighthouse": "^12.8.2",
+    "lighthouse": "^13",
     "playwright": "^1.66.1",
-    "sass": "^1.108.2",
+    "sass": "^2",
     "sharp": "^0.35.5",
-    "storybook": "^10.6.9",
-    "vite": "^7.3.8",
+    "storybook": "^11",
+    "vite": "^8",
     "vitest": "^5.1.2"
-  },
-  "overrides": {
-    "glob": "^14.0.6",
-    "minimatch": "^11.0.9"
   }
 }

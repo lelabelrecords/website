@@ -403,7 +403,7 @@ export default function DesignSystem() {
 
         <h3 className="_row">ListItem</h3>
         <ul className="__row">
-          <ListItem>Exemple d'élément de liste — croisillon « + » en tête, 1.5em 900 (<code>.list-item > :first-child::before</code>), aucun filet : le padding et le marqueur séparent les éléments (règle « sans limite visuelle ») ; en colonne, la gouttière .col-* est préservée (padding vertical en longhands, jamais de shorthand).</ListItem>
+          <ListItem>Exemple d'élément de liste — croisillon « + » en tête, 1.5em 900 (<code>.list-item &gt; :first-child::before</code>), aucun filet : le padding et le marqueur séparent les éléments (règle « sans limite visuelle ») ; en colonne, la gouttière .col-* est préservée (padding vertical en longhands, jamais de shorthand).</ListItem>
         </ul>
         <PropsTable rows={[['className', 'string', 'grille ex. col-50 col-100-sp']]} />
         <Code>{'<ul className="_row">\n  <ListItem className="col-50 col-100-sp">…</ListItem>\n</ul>'}</Code>
