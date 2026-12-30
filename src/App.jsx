@@ -17,12 +17,15 @@ import DesignSystem from './pages/DesignSystem.jsx'
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
+    // Home = page verrouillée (100dvh, aucun scroll) : classe sur <body> pour le CSS
+    document.body.classList.toggle('page-home', pathname === '/')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (hash) {
       document.querySelector(hash)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
     } else {
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
     }
+    return () => document.body.classList.remove('page-home')
   }, [pathname, hash])
   return null
 }

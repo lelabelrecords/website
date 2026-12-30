@@ -29,6 +29,12 @@ body {
   font-size: $fs-regular;
   line-height: $lh-regular;
   overflow-wrap: break-word;
+  // Structure de page : colonne flex pleine hauteur mini (100dvh) —
+  // le scroll n'apparaît que si le contenu dépasse réellement le viewport
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 h1,

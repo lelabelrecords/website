@@ -13,6 +13,12 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-30 — Hauteur de page : home verrouillée 100dvh (aucun scroll), min-height 100dvh partout ailleurs
+
+- `body` en colonne flex avec `min-height: 100dvh` : les pages courtes remplissent le viewport (footer en bas), le scroll n'apparaît que quand le contenu dépasse réellement.
+- Home : classe `page-home` posée sur `<body>` (App.jsx) → `height: 100dvh; overflow: hidden` : **aucun scroll possible**, `.home-min` remplit exactement l'espace restant (flex, `min-height: 0` aussi sur la rangée d'icônes pour les écrans très bas).
+- DS à jour (Motion + pattern Accueil), CHANGELOG. Vérifié en headless : home 1440×900 et 390×844 sans scroll (scrollHeight = clientHeight, scrollTo sans effet), /mentions-legales remplissage sans scroll, /catalogue scroll quand nécessaire. Build + budgets OK.
+
 ## 2026-12-16 — HomeIcons : particules uniquement au mouvement de la souris (plus de répétition)
 
 - `src/components/HomeIcons.jsx` : suppression du `setInterval` de répétition (~420 ms) et de la classe `is-bursting` (l'icône ne disparaît plus). Les particules sont désormais émises **uniquement sur `pointermove`** au-dessus de l'icône, avec limite de débit (< 40 ms et déplacement ≥ 4 px), dirigées vers l'extérieur de l'icône depuis la position du pointeur — l'animation suit la souris, elle ne se répète pas. Vie des particules ~ 420 ms inchangée ; `prefers-reduced-motion` désactive toujours tout. Rendu canvas inchangé (fixe, plein écran, `aria-hidden`, pointer-events none).

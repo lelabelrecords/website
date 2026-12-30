@@ -225,13 +225,17 @@
 }
 
 // --- Home minimale : hero en haut, icônes centrées au milieu de l'espace restant ---
+// Hauteur verrouillée : body.page-home = 100dvh sans scroll, .home-min remplit le reste exact
 .home-min {
-  min-height: calc(100dvh - 6rem); // ~ header sticky
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
 }
 .home-min .icons {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0; // peut rétrécir sur les écrans très bas (aucun scroll possible)
   display: flex;
   align-items: center; // centré verticalement au milieu de la page
   padding-block: 3rem; // espace entre le hero et la nav

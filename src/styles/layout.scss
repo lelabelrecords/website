@@ -66,10 +66,33 @@
 
 #main-container {
   margin: 3.33333rem 4.16667rem 0;
+  flex: 1 0 auto; // pousse le footer en bas quand la page est courte (min 100dvh du body)
+  width: 100%;
 }
 
 #main {
   width: 100%;
+}
+
+// --- Home : hauteur verrouillée à exactement 100dvh, AUCUN scroll possible ---
+body.page-home {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body.page-home #main-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.page-home #main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 @media (max-width: $pc-small) {
