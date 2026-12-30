@@ -56,7 +56,8 @@ export default {
     const labelMail = env.LABEL_EMAIL || from
     const subject = `Démo reçue — ${artiste} (réf. ${ref})`
     const text = `Bonjour ${artiste},\\n\\nVotre démo a bien été déposée (référence ${ref}).\\n\\nRécap :\\n- Teaser : ${teaser}\\n- Lien vers la démo : ${lien}\\n\\nAucun fichier n'a été stocké : le lien suffit.\\nNous revenons vers vous après écoute.\\n\\nLe Label Records — Nîmes`
-    if (env.BREVO_API_KEY) {
+    const brevoKey = env.DEMO_FORM_API_KEY || env.BREVO_API_KEY
+    if (brevoKey) {
       const payload = {
         sender: { name: 'Le Label Records', email: from },
         to: [{ email, name: artiste }],
@@ -66,7 +67,7 @@ export default {
       }
       await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
-        headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json' },
+        headers: { 'api-key': brevoKey, 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       }).catch(() => {})
     }

@@ -9,7 +9,7 @@ cd workers/demo-form
 npx wrangler login
 
 # Secrets
-npx wrangler secret put BREVO_API_KEY     # clé API transactionnelle Brevo (déjà utilisée pour la newsletter)
+npx wrangler secret put DEMO_FORM_API_KEY   # clé API transactionnelle Brevo (déjà utilisée pour la newsletter) ; BREVO_API_KEY accepté en repli
 npx wrangler secret put NOTIFY_WEBHOOK    # optionnel : webhook Matrix/Telegram pour notifier le label
 
 # Déployer + domaine custom

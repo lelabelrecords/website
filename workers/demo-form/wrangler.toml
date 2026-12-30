@@ -7,5 +7,5 @@ ALLOWED_ORIGIN = "https://le-label.org,https://www.le-label.org"
 FROM_EMAIL = "demos@le-label.org"
 LABEL_EMAIL = "demos@le-label.org"
 
-# Secrets à définir : wrangler secret put BREVO_API_KEY  (et NOTIFY_WEBHOOK si besoin)
+# Secrets à définir : wrangler secret put DEMO_FORM_API_KEY  (clé Brevo ; BREVO_API_KEY accepté en repli) + NOTIFY_WEBHOOK si besoin
 # Plus de binding R2 : aucun fichier n'est stocké, le formulaire envoie un lien (texte).
