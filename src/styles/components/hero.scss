@@ -165,12 +165,6 @@
   transform: scale(1.18) rotate(-8deg);
 }
 
-// Pendant l'explosion en particules (classe posée par HomeIcons), l'icône elle-même disparaît
-.icons-link.is-bursting .icons-icon {
-  opacity: 0;
-}
-
-
 // padding toujours à la taille max (fond transparent au repos) + scale au hover :
 // comme c'est un transform, aucun décalage de layout des icônes voisines
 .icons-label {
@@ -249,7 +243,7 @@
   width: 100%;
 }
 
-// --- Canvas du burst radial de particules (mad.ac) ---
+// --- Canvas de la traînée de particules qui suit le pointeur (mad.ac) ---
 .icons-burst {
   position: fixed;
   inset: 0;

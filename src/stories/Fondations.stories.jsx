@@ -44,7 +44,7 @@ export const Espacement = () => (
 
 export const Motion = () => (
   <>
-    <p className="__row textsize-small">$dur 0.2s (transitions de base) · hover covers 0.3s · burst HomeIcons ~420 ms · scroll smooth — tout est neutralisé si prefers-reduced-motion.</p>
+    <p className="__row textsize-small">$dur 0.2s (transitions de base) · hover covers 0.3s · HomeIcons : particules suivant le pointeur, vie ~420 ms, sans répétition · scroll smooth — tout est neutralisé si prefers-reduced-motion.</p>
   </>
 )
 

@@ -221,7 +221,7 @@ export default function DesignSystem() {
           <ListItem><strong>Header</strong> : padding <code>1rem 2.08333rem</code> ; <strong>fil d'ariane masqué</strong> (affiché seulement ≥ 768px) — navigation via le menu plein écran ; nom de la marque masqué (<code>.header-brand-name</code>), logo seul.</ListItem>
           <ListItem><strong>Accueil</strong> : les 4 icônes passent en <strong>grille 2×2</strong>, icônes <strong>112px</strong> (140px desktop), centrées, gap <code>2rem 1rem</code>.</ListItem>
           <ListItem><strong>Footer home</strong> : carte fixed toujours en bas à droite mais <strong>right 1rem / bottom 1rem</strong> (2.5rem / 1.5rem desktop) ; description masquée tant que « + Contacts &amp; infos » n'est pas déplié.</ListItem>
-          <ListItem><strong>Interactions</strong> : le hover n'existe pas au tactile — chaque effet hover a son équivalent tap/focus (<code>:focus-visible</code>) ; le burst de particules reste actif au toucher tant que reduced-motion est désactivé.</ListItem>
+          <ListItem><strong>Interactions</strong> : le hover n'existe pas au tactile — chaque effet hover a son équivalent tap/focus (<code>:focus-visible</code>) ; la traînée de particules suit le pointeur (y compris tactile) tant que reduced-motion est désactivé.</ListItem>
           <ListItem><strong>Règle</strong> : toujours tester chaque nouvelle page en 375px de large (iPhone SE) — une règle cassée en mobile est une règle cassée, point.</ListItem>
         </ul>
       </section>
@@ -304,7 +304,7 @@ export default function DesignSystem() {
         <ul className="_row">
           <ListItem><strong>$dur = 0.2s</strong> : unique durée de transition de base (skip-link, hover boutons).</ListItem>
           <ListItem><strong>Covers</strong> : l'image originale réapparaît au survol/focus en <strong>0.3s</strong> (duotone : grayscale + voile multiply levés), désactivé en reduced-motion.</ListItem>
-          <ListItem><strong>HomeIcons</strong> : burst radial de particules (canvas fixe éphémère, couleur <code>var(--accent)</code>) au survol de chaque icône, répété ~ toutes les 420 ms tant que le survol dure — désactivé si <code>prefers-reduced-motion</code>.</ListItem>
+          <ListItem><strong>HomeIcons</strong> : traînée radiale de particules (canvas fixe éphémère, couleur <code>var(--accent)</code>) émise <strong>uniquement au mouvement du pointeur</strong> sur l'icône — aucune répétition automatique, aucune temporisation — vie ~ 420 ms ; désactivé si <code>prefers-reduced-motion</code>.</ListItem>
           <ListItem><strong>Carte footer (home)</strong> : déplaçable au pointer (drag), double-clic pour recentrer.</ListItem>
           <ListItem><strong>Scroll</strong> : <code>scroll-behavior: smooth</code>, désactivé si reduced-motion ; règle globale qui neutralise toutes les animations sous reduced-motion.</ListItem>
         </ul>
@@ -461,7 +461,7 @@ export default function DesignSystem() {
         <p className="__row textsize-small">
           4 liens-icônes SVG inline (Accueil en texte seul, Artists, Agenda &amp; Actus, Le Label², Le Label — /catalogue s'appelle
           <strong>Artists</strong>), rangée à espacement égal (140px desktop, grille 2×2 de 112px centrée sur mobile),
-          <strong>burst de particules</strong> au survol (canvas fixe z-90, <code>aria-hidden="true"</code>, pointer-events none).
+          <strong>traînée de particules suivant le pointeur</strong> au survol, sans répétition (canvas fixe z-90, <code>aria-hidden="true"</code>, pointer-events none).
         </p>
         <Code>{'<HomeIcons /> — src/components/HomeIcons.jsx (accueil uniquement)'}</Code>
 
@@ -518,7 +518,7 @@ export default function DesignSystem() {
           <ListItem><strong>Page artiste</strong> (<code>/artiste/:id</code>) : hero méta + h1 <code>clamp(3rem, 9vw, 8rem)</code> + cover 380px (même taille que la carte artiste), « Artist Info » (dl 3 col), bio, sorties, « Autres artistes » en h2.</ListItem>
           <ListItem><strong>Agenda</strong> : mod grid <code>.agenda-grid</code> 3 col (1 col mobile), mêmes cartes ; « Passés » = <code>.agenda-grid--past</code> 4 col, petites cartes <strong>sans visuel</strong>.</ListItem>
           <ListItem><strong>Dépôt de démo</strong> (<code>/le-label/demo</code>) : formulaire 100 % obligatoire (artiste, e-mail, teaser ≥ 50 car., lien URL), labels + required + <code>aria-live</code> statut + honeypot ; envoi vers Worker Cloudflare (mail de confirmation Brevo, aucun fichier stocké).</ListItem>
-                    <ListItem><strong>Accueil (2026-12)</strong> : hero wordmark géant (marge 3rem desktop / 2rem mobile, 13vw mobile) + nav 4 icônes (140px desktop, 2×2 112px mobile, espacement égal, explosion de particules au hover — désactivée en reduced-motion) + carte footer déplaçable compacte (fixed bottom-RIGHT home).</ListItem>
+                    <ListItem><strong>Accueil (2026-12)</strong> : hero wordmark géant (marge 3rem desktop / 2rem mobile, 13vw mobile) + nav 4 icônes (140px desktop, 2×2 112px mobile, espacement égal, particules suivant le mouvement de la souris sur l'icône, sans répétition — désactivées en reduced-motion) + carte footer déplaçable compacte (fixed bottom-RIGHT home).</ListItem>
           <ListItem><strong>Accueil (archive)</strong> : <code>&lt;Hero&gt;</code> avec <code>actions</code> (CTA) → fil d'actus (onglets, <code>flex-wrap</code> donc jamais de débordement mobile) → section « Sorties » titrée en h2 visible (<code>aria-labelledby="home-sorties"</code>) + 3 dernières sorties → bloc radio en 3 colonnes (<code>col-33</code>). La marque du header est masquée sur l’accueil (le hero porte déjà le wordmark).</ListItem>
           <ListItem><strong>Événements</strong> : sections « Prochains » / « Passés » (<code>upcomingEvents</code> / <code>pastEvents</code>) ; libellé de lien explicite via <code>eventLinkLabel</code> (« Billetterie » pour un concert, « Infos » sinon, <code>linkLabel</code> pour surcharger).</ListItem>
           <ListItem><strong>Radio</strong> : antennes en 3 colonnes (<code>flex-container</code> + <code>col-33 col-100-sp</code>, comme le bloc radio de l’accueil), bouton « Écouter sur &lt;diffuseur&gt; » par antenne ; les épisodes sont des cartes <code>.agenda-grid</code> (même pattern que l’agenda) avec cover <code>covers['radio:N']</code> + <code>AudioPlayer</code> (bouton « Écouter l’épisode » / lien externe).</ListItem>

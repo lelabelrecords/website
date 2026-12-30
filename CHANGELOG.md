@@ -13,6 +13,12 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-16 — HomeIcons : particules uniquement au mouvement de la souris (plus de répétition)
+
+- `src/components/HomeIcons.jsx` : suppression du `setInterval` de répétition (~420 ms) et de la classe `is-bursting` (l'icône ne disparaît plus). Les particules sont désormais émises **uniquement sur `pointermove`** au-dessus de l'icône, avec limite de débit (< 40 ms et déplacement ≥ 4 px), dirigées vers l'extérieur de l'icône depuis la position du pointeur — l'animation suit la souris, elle ne se répète pas. Vie des particules ~ 420 ms inchangée ; `prefers-reduced-motion` désactive toujours tout. Rendu canvas inchangé (fixe, plein écran, `aria-hidden`, pointer-events none).
+- Styles : règle `.icons-link.is-bursting` supprimée de `hero.scss`, commentaire du canvas à jour.
+- Docs à jour : DS (Motion, Composants/HomeIcons, Déclinaison mobile, Historique), stories Welcome / Fondations / HomeIcons, commentaire `icons.jsx`.
+
 ## 2026-12-16 — DS : mise en page façon IBM Carbon (structure uniquement, charte Le Label conservée)
 
 - Sommaire latéral fixe (sticky ≥ 1024px, 14rem) avec entrées numérotées 01–21 et filet actif au survol ; en mobile il passe au-dessus du contenu (vérifié : 390px, aucun débordement).

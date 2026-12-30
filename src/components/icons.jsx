@@ -1,7 +1,7 @@
 // Icônes 80x80 partagées (home + fil d'ariane header), style minimaliste façon mad.ac
 // Icônes 80x80 en SVG inline, style minimaliste "création" façon mad.ac :
 // formes géométriques pleines en currentColor (s'adapte au thème rouge/mono)
-// L'animation d'explosion échantillonne ces SVG : toute nouvelle forme est automatiquement "explosable".
+// Le burst de particules de la home (HomeIcons) suit le pointeur au survol : toute nouvelle forme marche telle quelle.
 export const ICONS = {
   // Catalogue = 45 tours : disque plein avec trou EXCENTRÉ (fill-rule evenodd) + sillon
   catalogue: (

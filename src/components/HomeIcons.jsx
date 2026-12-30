@@ -9,10 +9,13 @@ const ITEMS = [
   { to: '/le-label', icon: 'label', label: 'Le Label' }
 ]
 
-// Rangée d'icônes façon MAD + burst radial de particules au hover (canvas vanilla éphémère)
+// Rangée d'icônes façon MAD + traînée de particules qui SUIT le pointeur
+// (canvas vanilla éphémère) : émise UNIQUEMENT au mouvement de la souris
+// sur l'icône, jamais en boucle automatique.
 export default function HomeIcons() {
   const canvasRef = useRef(null)
-  const fxRef = useRef(null) // { burst(el), stop() } posés par l'effect
+  const fxRef = useRef(null) // { spawn(el, x, y) } posé par l'effect
+  const lastMove = useRef({ t: 0, x: -1e9, y: -1e9 }) // limite de débit du pointermove
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -21,7 +24,6 @@ export default function HomeIcons() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let particles = []
     let raf = null
-    let timer = null
 
     const resize = () => {
       canvas.width = window.innerWidth * devicePixelRatio
@@ -31,71 +33,30 @@ export default function HomeIcons() {
     resize()
     window.addEventListener('resize', resize)
 
-    // Échantillonne les pixels opaques du SVG de l'icône (rendu offscreen)
-    // et renvoie leurs positions en coordonnées viewport + la couleur résolue
-    const sampleIcon = (icon) => {
-      const svg = icon.querySelector('svg')
-      if (!svg) return Promise.resolve(null)
-      const rect = icon.getBoundingClientRect()
-      const size = Math.max(rect.width, rect.height) || 80
-      const scale = 2 // sur-échantillonnage pour des particules plus denses
-      const color = getComputedStyle(icon).color || '#db0000'
-      const clone = svg.cloneNode(true)
-      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-      clone.setAttribute('width', String(size * scale))
-      clone.setAttribute('height', String(size * scale))
-      clone.setAttribute('style', `color:${color}`) // currentColor résolue pour le rendu image
-      // data: (pas blob:) car la CSP est img-src 'self' data:
-      const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(clone.outerHTML)
-      return new Promise((resolve) => {
-        const img = new Image()
-        img.onload = () => {
-          const off = document.createElement('canvas')
-          off.width = size * scale
-          off.height = size * scale
-          const octx = off.getContext('2d')
-          octx.drawImage(img, 0, 0)
-          const data = octx.getImageData(0, 0, off.width, off.height).data
-          const pts = []
-          const step = 3
-          for (let y = 0; y < off.height; y += step) {
-            for (let x = 0; x < off.width; x += step) {
-              if (data[(y * off.width + x) * 4 + 3] > 40) {
-                pts.push({ x: rect.left + x / scale, y: rect.top + y / scale })
-              }
-            }
-          }
-          resolve({ pts, color })
-        }
-        img.onerror = () => resolve(null)
-        img.src = url
-      })
-    }
-
-    // L'icône "explose" : ses propres pixels deviennent des particules qui s'écartent
-    const burst = async (el) => {
+    // Particules émises à la position du pointeur, dirigées vers l'extérieur
+    // de l'icône : l'effet « explose » en suivant le mouvement de la souris
+    const spawn = (el, x, y) => {
       if (reduced) return
       // .icons-icon est un ENFANT du lien : querySelector (closest remonte aux ancêtres et renverrait null)
       const icon = el.querySelector('.icons-icon') || el.closest('.icons-icon')
       if (!icon) return
-      el.classList.add('is-bursting') // l'icône disparaît pendant l'explosion
-      const sampled = await sampleIcon(icon)
-      if (!sampled || !sampled.pts.length) return
       const r = icon.getBoundingClientRect()
       const cx = r.left + r.width / 2
       const cy = r.top + r.height / 2
-      for (const pt of sampled.pts) {
-        if (Math.random() < 0.55) continue // densité des particules
-        const angle = Math.atan2(pt.y - cy, pt.x - cx) + (Math.random() - 0.5) * 1.1
-        const speed = 0.25 + Math.random() * 2.4
+      const color = getComputedStyle(icon).color || '#db0000'
+      const base = Math.atan2(y - cy, x - cx)
+      const n = 5 + Math.floor(Math.random() * 4)
+      for (let i = 0; i < n; i++) {
+        const angle = base + (Math.random() - 0.5) * 1.4
+        const speed = 0.4 + Math.random() * 2.2
         particles.push({
-          x: pt.x, y: pt.y,
+          x, y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.25,
+          vy: Math.sin(angle) * speed - 0.2,
           life: 1,
-          decay: 0.004 + Math.random() * 0.008,
+          decay: 0.006 + Math.random() * 0.01, // vie ~ 420 ms
           size: 1 + Math.random() * 2.2,
-          color: sampled.color
+          color
         })
       }
       if (!raf) tick()
@@ -123,41 +84,27 @@ export default function HomeIcons() {
       if (!particles.length) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
     }
 
-    const stop = () => {
-      if (timer) {
-        clearInterval(timer)
-        timer = null
-      }
-    }
-
-    fxRef.current = { burst, stop }
+    fxRef.current = { spawn }
 
     return () => {
       window.removeEventListener('resize', resize)
-      stop()
       if (raf) cancelAnimationFrame(raf)
       fxRef.current = null
     }
   }, [])
 
-  const onEnter = (e) => {
-    const el = e.currentTarget // capturé maintenant (valide dans l'intervalle)
-    fxRef.current?.burst(el)
-    fxRef.current?.stop()
-    timerHack(el)
-  }
-  // intervalle de répétition posé ici pour garder `el` valide
-  const timerHack = (el) => {
-    if (fxRef.current?._timer) clearInterval(fxRef.current._timer)
-    fxRef.current._timer = setInterval(() => fxRef.current?.burst(el), 420)
-  }
-
-  const onLeave = (e) => {
-    if (fxRef.current?._timer) {
-      clearInterval(fxRef.current._timer)
-      fxRef.current._timer = null
-    }
-    e.currentTarget.classList.remove('is-bursting') // l'icône réapparaît
+  // Émission uniquement au mouvement du pointeur, avec limite de débit :
+  // pas de setInterval, aucune répétition tant que la souris ne bouge pas
+  const onMove = (e) => {
+    const fx = fxRef.current
+    if (!fx) return
+    const now = performance.now()
+    const last = lastMove.current
+    const dx = e.clientX - last.x
+    const dy = e.clientY - last.y
+    if (now - last.t < 40 || dx * dx + dy * dy < 16) return // < 40 ms ou déplacement < 4 px
+    lastMove.current = { t: now, x: e.clientX, y: e.clientY }
+    fx.spawn(e.currentTarget, e.clientX, e.clientY)
   }
 
   return (
@@ -170,8 +117,7 @@ export default function HomeIcons() {
               <Link
                 className="icons-link"
                 to={item.to}
-                onMouseEnter={onEnter}
-                onMouseLeave={onLeave}
+                onPointerMove={onMove}
               >
                 <span className="icons-icon">{ICONS[item.icon]}</span>
                 <span className="icons-label">{item.label}</span>

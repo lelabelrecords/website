@@ -50,7 +50,7 @@ export const Principes = () => (
     <h2 className="hero-title" style={{ fontSize: 'clamp(2rem,6vw,4rem)' }}>Principes</h2>
     <ul className="_row">
       <ListItem><strong>Clarté</strong> — un seul h1 par page, texte en couleur d'accent, chaque élément a un rôle évident.</ListItem>
-      <ListItem><strong>Home façon studio</strong> (inspiration mad.ac) — wordmark massif + nav de 4 icônes ; au hover l'icône explose en particules (canvas, pixels du SVG échantillonnés), sans aucun décalage de layout.</ListItem>
+      <ListItem><strong>Home façon studio</strong> (inspiration mad.ac) — wordmark massif + nav de 4 icônes ; au survol, des particules suivent le mouvement de la souris sur l'icône (canvas plein écran, sans répétition), sans aucun décalage de layout.</ListItem>
       <ListItem><strong>Cohérence</strong> — tout passe par les tokens et les primitives ui/ ; aucune valeur en dur.</ListItem>
       <ListItem><strong>Hiérarchie</strong> — hero 900 géant, lead 900 fluide, corps 400, métadonnées small.</ListItem>
       <ListItem><strong>Accessibilité</strong> — WCAG AA : contraste mesuré, focus visible, clavier complet, ARIA, reduced-motion.</ListItem>
