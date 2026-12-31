@@ -53,7 +53,8 @@
     "lieu": "Le Spot - Nîmes",
     "ville": "Nîmes",
     "type": "release",
-    "link": null
+    "link": null,
+    "hidden": true
   },
   {
     "date": null,
